@@ -11,7 +11,7 @@ export function PrivateAndGift() {
     <section className="border-y border-cream/10 bg-ink py-20 md:py-28">
       <div className="shell grid gap-16 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <MediaReveal className="group relative aspect-[5/4] overflow-hidden rounded-sm md:aspect-[4/3]">
+          <MediaReveal className="group relative aspect-[10/9] overflow-hidden rounded-sm">
             <Image
               src="/images/home/cellar-room.jpg"
               alt="The Cellar Room, a long candlelit table beside a wall of wine"
@@ -23,7 +23,9 @@ export function PrivateAndGift() {
           </MediaReveal>
           <div className="mt-7 flex items-start justify-between gap-6">
             <div>
-              <h3 className="font-serif text-3xl text-cream">Private dining</h3>
+              <h3 className="font-serif text-[clamp(2rem,3.37vw,3rem)] leading-[1.1] tracking-[-0.01em] text-cream">
+                Private dining
+              </h3>
               <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-cream/65">
                 The Cellar Room seats up to 14 at one long walnut table, with
                 its own menu and sommelier.
@@ -41,7 +43,7 @@ export function PrivateAndGift() {
         </Reveal>
 
         <Reveal delay={100}>
-          <div className="relative flex aspect-[5/4] items-center justify-center overflow-hidden rounded-sm bg-[#1a1b1e] md:aspect-[4/3]">
+          <div className="relative flex aspect-[10/9] items-center justify-center overflow-hidden rounded-sm bg-[#1a1b1e]">
             <Image
               src="/images/shared/dark-linen.jpg"
               alt=""
@@ -75,7 +77,9 @@ export function PrivateAndGift() {
 
           <div className="mt-7 flex items-start justify-between gap-6">
             <div>
-              <h3 className="font-serif text-3xl text-cream">Gift a dinner</h3>
+              <h3 className="font-serif text-[clamp(2rem,3.37vw,3rem)] leading-[1.1] tracking-[-0.01em] text-cream">
+                Gift a dinner
+              </h3>
               <p className="mt-3 max-w-[40ch] text-sm leading-relaxed text-cream/65">
                 Sent by email in a minute, or posted on cotton card. Valid for
                 twelve months.

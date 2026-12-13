@@ -35,7 +35,7 @@ export function Kitchen() {
 
         <Reveal className="max-w-[620px]">
           <p className="eyebrow">The kitchen</p>
-          <h2 className="mt-5 font-serif text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.08] text-cream">
+          <h2 className="mt-5 font-serif text-[clamp(2.25rem,3.93vw,3.5rem)] leading-[1.05] tracking-[-0.01em] text-cream">
             We cook what the market brings in <em>that morning.</em>
           </h2>
           <p className="mt-5 max-w-[46ch] text-[15px] leading-relaxed text-cream/70">

@@ -39,15 +39,15 @@ export function Header() {
           : "border-transparent bg-transparent"
       }`}
     >
-      <div className="shell flex h-[78px] items-center justify-between gap-6">
+      <div className="shell flex h-[82px] items-center justify-between gap-6">
         <Link
           href="/"
-          className="font-serif text-[26px] italic leading-none text-gold"
+          className="font-serif text-[30px] italic leading-none text-gold"
         >
           Palazzo
         </Link>
 
-        <nav className="hidden items-center gap-7 text-[13px] text-cream/80 lg:flex">
+        <nav className="hidden items-center gap-7 text-[15px] text-cream/80 lg:flex">
           {ABSOLUTE_NAV.map((link) => (
             <Link
               key={link.href}

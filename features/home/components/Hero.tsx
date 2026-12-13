@@ -8,7 +8,7 @@ import { BOOKING } from "@/constants/restaurant";
 import { COURSES } from "@/constants/menu";
 
 const STEP = 360 / COURSES.length;
-const RADIUS = 35;
+const RADIUS = 28.5;
 
 function platePosition(index: number) {
   const angle = (index * STEP - 90) * (Math.PI / 180);
@@ -103,7 +103,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/70 to-ink/10" />
       <div className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/60" />
 
-      <div className="shell relative min-h-[100svh] pb-20 pt-32 md:pb-12 md:pt-36">
+      <div className="shell relative flex min-h-[100svh] flex-col justify-center pb-16 pt-28 md:pb-12 md:pt-24 lg:pb-44">
         <div className="relative z-10 max-w-[560px]">
           <div
             className="hero-in flex items-center gap-4"
@@ -129,7 +129,7 @@ export function Hero() {
           <div className="hero-in" style={{ animationDelay: "150ms" }}>
             <h1
               key={course.id}
-              className="swap-in mt-4 font-serif text-[clamp(2.4rem,4.1vw,3.4rem)] italic leading-[1.03] text-cream"
+              className="swap-in mt-4 max-w-[560px] font-serif text-[clamp(2.9rem,5.3vw,4.75rem)] leading-[0.98] tracking-[-0.02em] text-cream"
             >
               {course.name}
             </h1>
@@ -137,7 +137,7 @@ export function Hero() {
           <div className="hero-in" style={{ animationDelay: "260ms" }}>
             <p
               key={course.id}
-              className="swap-in mt-4 max-w-[46ch] text-[15px] leading-relaxed text-cream/75"
+              className="swap-in mt-5 max-w-[420px] text-[17px] leading-[1.55] text-cream/75"
             >
               {course.description}
             </p>
@@ -182,7 +182,7 @@ export function Hero() {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className="relative z-0 mx-auto mt-14 aspect-square w-full max-w-[520px] cursor-grab touch-none select-none active:cursor-grabbing lg:absolute lg:right-[-10vw] lg:top-[54%] lg:mt-0 lg:w-[min(68vw,920px)] lg:max-w-none lg:-translate-y-1/2"
+          className="relative z-0 mx-auto mt-14 aspect-square w-full max-w-[520px] cursor-grab touch-none select-none active:cursor-grabbing lg:absolute lg:left-[37.5vw] lg:top-[54%] lg:mt-0 lg:w-[102vw] lg:max-w-none lg:-translate-y-1/2"
           aria-label="Dining table. Drag left or right to turn it."
           role="img"
         >
@@ -202,7 +202,7 @@ export function Hero() {
               {COURSES.map((item, index) => (
                 <div
                   key={item.id}
-                  className="absolute aspect-square w-[20%] -translate-x-1/2 -translate-y-1/2"
+                  className="absolute aspect-square w-[26%] -translate-x-1/2 -translate-y-1/2"
                   style={platePosition(index)}
                 >
                   <div
@@ -224,7 +224,7 @@ export function Hero() {
         </div>
 
         <div
-          className="hero-in absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:left-auto lg:right-[44vw] lg:block"
+          className="hero-in absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:left-0 lg:right-auto lg:block lg:translate-x-0"
           style={{ animationDelay: "900ms" }}
         >
           <div className="flex items-center gap-2 rounded-full border border-cream/25 px-4 py-2 text-[12px] text-cream/70">

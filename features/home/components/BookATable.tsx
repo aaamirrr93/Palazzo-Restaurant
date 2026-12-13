@@ -11,7 +11,7 @@ export function BookATable() {
           <p className="eyebrow">Reservations</p>
           <RevealWords
             as="h2"
-            className="mt-4 font-serif text-[clamp(2.5rem,4.5vw,4rem)] leading-none text-cream"
+            className="mt-4 font-serif text-[clamp(3.5rem,8.42vw,7.5rem)] leading-[0.95] tracking-[-0.02em] text-cream"
             parts={[{ text: "Book" }, { text: "a table", em: true }]}
           />
           <p className="mt-6 max-w-[40ch] text-[15px] leading-relaxed text-cream/70">

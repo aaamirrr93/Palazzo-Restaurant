@@ -22,7 +22,7 @@ export function Tonight() {
           <RevealWords
             as="h2"
             text="Tonight"
-            className="font-serif text-[clamp(3rem,5vw,4.5rem)] italic leading-none text-cream"
+            className="font-serif text-[clamp(3.4rem,7.9vw,7rem)] leading-[0.95] tracking-[-0.02em] text-cream"
           />
           <p className="mt-6 max-w-[38ch] text-[15px] leading-relaxed text-cream/70">
             Eight courses at one seating, from {BOOKING.turn}. The menu changes

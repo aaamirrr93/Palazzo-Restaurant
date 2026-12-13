@@ -1,11 +1,20 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 
+interface WordImage {
+  src: string;
+  alt?: string;
+  shape?: "circle" | "oval";
+}
+
 interface WordPart {
-  text: string;
+  text?: string;
   em?: boolean;
   gold?: boolean;
+  image?: WordImage;
+  lineBreak?: boolean;
 }
 
 interface RevealWordsProps {
@@ -16,8 +25,6 @@ interface RevealWordsProps {
   delay?: number;
   step?: number;
 }
-
-type Word = { word: string; em: boolean; gold: boolean };
 
 export function RevealWords({
   text,
@@ -30,16 +37,6 @@ export function RevealWords({
   const ref = useRef<HTMLElement | null>(null);
 
   const source: WordPart[] = parts ?? [{ text: text ?? "" }];
-  const words: Word[] = source.flatMap((part) =>
-    part.text
-      .split(" ")
-      .filter(Boolean)
-      .map((word) => ({
-        word,
-        em: Boolean(part.em),
-        gold: Boolean(part.gold),
-      })),
-  );
 
   useEffect(() => {
     const node = ref.current;
@@ -63,26 +60,65 @@ export function RevealWords({
     return () => observer.disconnect();
   }, []);
 
+  let index = 0;
+  const nodes: React.ReactNode[] = [];
+
+  source.forEach((part, partIndex) => {
+    if (part.lineBreak) {
+      nodes.push(<br key={`br-${partIndex}`} />);
+      return;
+    }
+
+    if (part.image) {
+      const { src, alt = "", shape = "circle" } = part.image;
+      const shapeClass =
+        shape === "oval"
+          ? "h-[1.21em] w-[2.29em] rounded-full"
+          : "h-[1.68em] w-[1.68em] rounded-full";
+      nodes.push(
+        <span
+          key={`img-${partIndex}`}
+          className="reveal-word mx-[0.14em] inline-block align-middle"
+          style={{ transitionDelay: `${delay + index * step}ms` }}
+        >
+          <Image
+            src={src}
+            alt={alt}
+            width={shape === "oval" ? 440 : 320}
+            height={shape === "oval" ? 232 : 320}
+            sizes="(min-width: 768px) 12vw, 20vw"
+            className={`${shapeClass} -my-[0.28em] object-cover`}
+          />
+        </span>,
+      );
+      index += 1;
+      return;
+    }
+
+    const words = (part.text ?? "").split(" ").filter(Boolean);
+    words.forEach((word) => {
+      const wordClass = `reveal-word${part.gold ? " text-gold" : ""}`;
+      const style = { transitionDelay: `${delay + index * step}ms` };
+      nodes.push(
+        <span key={`w-${index}`}>
+          {part.em ? (
+            <em className={wordClass} style={style}>
+              {word}
+            </em>
+          ) : (
+            <span className={wordClass} style={style}>
+              {word}
+            </span>
+          )}{" "}
+        </span>,
+      );
+      index += 1;
+    });
+  });
+
   return (
     <Tag ref={ref as never} className={`reveal-words ${className}`}>
-      {words.map((item, index) => {
-        const className = `reveal-word${item.gold ? " text-gold" : ""}`;
-        const style = { transitionDelay: `${delay + index * step}ms` };
-        return (
-          <span key={`${item.word}-${index}`}>
-            {item.em ? (
-              <em className={className} style={style}>
-                {item.word}
-              </em>
-            ) : (
-              <span className={className} style={style}>
-                {item.word}
-              </span>
-            )}
-            {index < words.length - 1 ? " " : null}
-          </span>
-        );
-      })}
+      {nodes}
     </Tag>
   );
 }

@@ -94,7 +94,7 @@ export function FoggedWindow() {
           </div>
         </div>
       </div>
-      <div className="h-[90svh]" aria-hidden="true" />
+      <div className="h-[80svh]" aria-hidden="true" />
     </section>
   );
 }
